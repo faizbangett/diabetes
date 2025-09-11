@@ -11,7 +11,7 @@ function PatientFormPage() {
     diabetesPedigree: "0.5",
     age: "45",
     weight: "65",
-    height: "165"
+    height: "165",
   });
 
   const [bmi, setBmi] = useState(24.5);
@@ -21,14 +21,16 @@ function PatientFormPage() {
     const { name, value } = e.target;
     setFormData({
       ...formData,
-      [name]: value
+      [name]: value,
     });
 
     // Calculate BMI if weight and height are provided
     if (name === "weight" || name === "height") {
-      const weight = name === "weight" ? parseFloat(value) : parseFloat(formData.weight);
-      const height = name === "height" ? parseFloat(value) : parseFloat(formData.height);
-      
+      const weight =
+        name === "weight" ? parseFloat(value) : parseFloat(formData.weight);
+      const height =
+        name === "height" ? parseFloat(value) : parseFloat(formData.height);
+
       if (weight && height) {
         const heightInMeters = height / 100;
         const calculatedBmi = weight / (heightInMeters * heightInMeters);
@@ -40,10 +42,10 @@ function PatientFormPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
     console.log("Form Data:", formData);
     console.log("BMI:", bmi);
     alert(" Data berhasil dikirim! Prediksi akan segera diproses.");
@@ -64,9 +66,9 @@ function PatientFormPage() {
       <div className="form-container">
         {/* Header dengan animasi */}
         <header className="form-header">
-          <div className="header-content">            
-            <h1>Input Data Pasien</h1>    
-            </div>            
+          <div className="header-content">
+            <h1>Input Data Pasien</h1>
+          </div>
         </header>
 
         <form className="patient-form" onSubmit={handleSubmit}>
@@ -89,7 +91,7 @@ function PatientFormPage() {
               />
             </div>
 
-            <div className="form-group">              
+            <div className="form-group">
               <label htmlFor="glucose">
                 <span className="label-icon"></span>
                 Kadar Glukosa Darah *
@@ -150,7 +152,7 @@ function PatientFormPage() {
                   {bmiInfo.emoji} {bmiInfo.category}
                 </div>
               </div>
-              
+
               <div className="bmi-inputs">
                 <div className="bmi-input-group">
                   <label htmlFor="weight">
@@ -185,7 +187,10 @@ function PatientFormPage() {
                   />
                 </div>
                 <div className="bmi-display">
-                  <div className="bmi-result" style={{ backgroundColor: bmiInfo.color }}>
+                  <div
+                    className="bmi-result"
+                    style={{ backgroundColor: bmiInfo.color }}
+                  >
                     {bmi}
                   </div>
                   <span className="bmi-unit">kg/m</span>
@@ -265,8 +270,8 @@ function PatientFormPage() {
 
           {/* Submit Button dengan animasi */}
           <div className="form-actions">
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className={`submit-button ${isSubmitting ? "submitting" : ""}`}
               disabled={isSubmitting}
             >
