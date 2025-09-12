@@ -4,6 +4,7 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 import PatientFormPage from "./PatientFormPage";
 import HomePage from "./HomePage";
+import ConsultationPage from "./ConsultationPage";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -81,6 +82,7 @@ function App() {
         />
       )}
       {currentPage === "patient-form" && <PatientFormPage />}
+      {currentPage === "consultation" && <ConsultationPage />}
     </div>
   );
 }

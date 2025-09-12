@@ -66,7 +66,7 @@ function PatientFormPage() {
       <div className="form-container">
         {/* Header dengan animasi */}
         <header className="form-header">
-          <div className="header-content">
+          <div className="title-header">
             <h1>Input Data Pasien</h1>
           </div>
         </header>
