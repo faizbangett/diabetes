@@ -1,0 +1,101 @@
+body {
+  background-color: #f7f7f7;  /* abu-abu muda persis */
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-card {
+  background: #ffffff;
+  width: 360px;
+  padding: 40px 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.drop-icon {
+  font-size: 36px; /* ganti dengan svg jika mau lebih detail */
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.login-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.login-form .input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.forgot-link {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #1a4dad;
+}
+
+.sign-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 4px;
+  background-color: #1a4dad;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sign-btn:hover {
+  background-color: #163d89;
+}
+
+.signup-text {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.signup-text a {
+  color: #1a4dad;
+  text-decoration: none;
+}
+
+.two-factor {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+}
