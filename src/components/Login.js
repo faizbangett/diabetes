@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Login.css";
 
 export default function Login() {
@@ -7,7 +8,6 @@ export default function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // ganti dengan request API jika sudah ada backend
     console.log("Email:", email, "Password:", password);
   };
 
@@ -15,7 +15,6 @@ export default function Login() {
     <div className="login-page">
       <div className="login-card">
         <div className="logo-section">
-          {/* contoh logo sederhana (tetes air + plus) */}
           <div className="drop-icon">💧</div>
           <h1 className="brand">
             Diabetes<br />Management
@@ -43,14 +42,14 @@ export default function Login() {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
-            <a href="#" className="forgot-link">Forgot password?</a>
+            <Link to="/forgot-password" className="forgot-link">Forgot password?</Link>
           </div>
 
           <button type="submit" className="sign-btn">Sign in</button>
         </form>
 
         <p className="signup-text">
-          Don’t have an account? <a href="#">Sign up</a>
+          Don’t have an account? <Link to="/signup">Sign up</Link>
         </p>
 
         <p className="two-factor">

@@ -99,3 +99,21 @@ body {
   color: #666;
   text-align: center;
 }
+/* Tambahan di Login.css (paling bawah aja) */
+
+/* khusus judul halaman lain */
+.signup-title,
+.forgot-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* tombol khusus jika mau warna lain */
+.reset-btn {
+  background-color: #0f8b8d;
+}
+.reset-btn:hover {
+  background-color: #0c6f71;
+}
