@@ -1,10 +1,15 @@
 ﻿import React, { useState } from "react";
+import { Routes, Route, Navigate, Link } from "react-router-dom";
 import "./App.css";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import PatientFormPage from "./PatientFormPage";
 import HomePage from "./HomePage";
 import ConsultationPage from "./ConsultationPage";
+import LoginPage from "./auth/LoginPage";
+import RegisterPage from "./auth/RegisterPage";
+import ResetPasswordPage from "./auth/ResetPasswordPage";
+import { getCurrentUser } from "./auth/auth";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -62,7 +67,13 @@ function App() {
 
   const toggleSidebar = () => setSidebarOpen((v) => !v);
 
-  return (
+  const RequireAuth = ({ children }) => {
+    const user = getCurrentUser();
+    if (!user) return <Navigate to="/login" replace />;
+    return children;
+  };
+
+  const DashboardLayout = () => (
     <div className="App">
       <Sidebar
         isOpen={sidebarOpen}
@@ -70,9 +81,7 @@ function App() {
         onNavigate={handleNavigate}
         currentPage={currentPage}
       />
-
       <Header onMenuClick={toggleSidebar} />
-
       {currentPage === "home" && (
         <HomePage
           healthData={healthData}
@@ -84,6 +93,24 @@ function App() {
       {currentPage === "patient-form" && <PatientFormPage />}
       {currentPage === "consultation" && <ConsultationPage />}
     </div>
+  );
+
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route
+        path="/app"
+        element={
+          <RequireAuth>
+            <DashboardLayout />
+          </RequireAuth>
+        }
+      />
+      <Route path="*" element={<div style={{ padding: 24 }}>Halaman tidak ditemukan. <Link to="/login">Kembali ke Login</Link></div>} />
+    </Routes>
   );
 }
 
