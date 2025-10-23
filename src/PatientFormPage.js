@@ -24,13 +24,11 @@ function PatientFormPage() {
       [name]: value,
     });
 
-    // Calculate BMI if weight and height are provided
     if (name === "weight" || name === "height") {
       const weight =
         name === "weight" ? parseFloat(value) : parseFloat(formData.weight);
       const height =
         name === "height" ? parseFloat(value) : parseFloat(formData.height);
-
       if (weight && height) {
         const heightInMeters = height / 100;
         const calculatedBmi = weight / (heightInMeters * heightInMeters);
@@ -42,273 +40,193 @@ function PatientFormPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    console.log("Form Data:", formData);
-    console.log("BMI:", bmi);
-    alert(" Data berhasil dikirim! Prediksi akan segera diproses.");
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    alert("Data berhasil dikirim! Prediksi akan segera diproses.");
     setIsSubmitting(false);
   };
 
   const getBmiCategory = (bmi) => {
-    if (bmi < 18.5) return { category: "Kurus", color: "#2196F3", emoji: "" };
-    if (bmi < 25) return { category: "Normal", color: "#4CAF50", emoji: "" };
-    if (bmi < 30) return { category: "Gemuk", color: "#FF9800", emoji: "" };
-    return { category: "Obesitas", color: "#F44336", emoji: "" };
+    if (bmi < 18.5) return { category: "Kurus", color: "#60a5fa" };
+    if (bmi < 25) return { category: "Normal", color: "#22c55e" };
+    if (bmi < 30) return { category: "Gemuk", color: "#f59e0b" };
+    return { category: "Obesitas", color: "#ef4444" };
   };
 
   const bmiInfo = getBmiCategory(parseFloat(bmi));
 
+  const totalFields = 8;
+  const filledFields = Object.values(formData).filter(
+    (v) => String(v).trim() !== ""
+  ).length;
+  const progress = Math.min(
+    100,
+    Math.round((filledFields / totalFields) * 100)
+  );
+
   return (
-    <div className="patient-form-page">
+    <div className="modern-form-page">
       <div className="form-container">
-        {/* Header dengan animasi */}
-        <header className="form-header">
-          <div className="title-header">
-            <h1>Input Data Pasien</h1>
+        <div className="form-card hero-card">
+          <div className="hero-avatar">
+            <div className="hero-avatar-circle">👨‍⚕️</div>
           </div>
-        </header>
+          <h1 className="hero-title">Input Data Pasien</h1>
 
-        <form className="patient-form" onSubmit={handleSubmit}>
-          <div className="form-grid">
-            {/* Row 1: Jumlah Kehamilan & Kadar Glukosa */}
-            <div className="form-group">
-              <label htmlFor="pregnancies">
-                <span className="label-icon"></span>
-                Jumlah Kehamilan *
-              </label>
-              <input
-                type="number"
-                id="pregnancies"
-                name="pregnancies"
-                value={formData.pregnancies}
-                onChange={handleInputChange}
-                required
-                min="0"
-                max="20"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="glucose">
-                <span className="label-icon"></span>
-                Kadar Glukosa Darah *
-              </label>
-              <input
-                type="text"
-                id="glucose"
-                name="glucose"
-                value={formData.glucose}
-                onChange={handleInputChange}
-                placeholder="120-mg/dL"
-                required
-              />
-            </div>
-
-            {/* Row 2: Tekanan Darah & Ketebalan Kulit */}
-            <div className="form-group">
-              <label htmlFor="bloodPressure">
-                <span className="label-icon"></span>
-                Tekanan Darah *
-              </label>
-              <input
-                type="text"
-                id="bloodPressure"
-                name="bloodPressure"
-                value={formData.bloodPressure}
-                onChange={handleInputChange}
-                placeholder="120/80-mmHg"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="skinThickness">
-                <span className="label-icon"></span>
-                Ketebalan Kulit *
-              </label>
-              <input
-                type="number"
-                id="skinThickness"
-                name="skinThickness"
-                value={formData.skinThickness}
-                onChange={handleInputChange}
-                required
-                min="0"
-                max="100"
-              />
-            </div>
-
-            {/* Row 3: BMI Section - Full Width */}
-            <div className="bmi-section">
-              <div className="bmi-header">
-                <h3>
-                  <span className="bmi-icon"></span>
-                  Indeks Massa Tubuh (BMI)
-                </h3>
-                <div className="bmi-status" style={{ color: bmiInfo.color }}>
-                  {bmiInfo.emoji} {bmiInfo.category}
+          <form onSubmit={handleSubmit} className="form-body">
+            {/* Left column - info cards */}
+            <div className="col-left">
+              <div className="info-card">
+                <div className="icon-circle">🧑‍🍼</div>
+                <div className="info-content">
+                  <div className="info-label">Jumlah Kehamilan</div>
+                  <input
+                    className="value-plain"
+                    type="number"
+                    name="pregnancies"
+                    value={formData.pregnancies}
+                    onChange={handleInputChange}
+                    min="0"
+                    max="20"
+                  />
                 </div>
               </div>
 
-              <div className="bmi-inputs">
-                <div className="bmi-input-group">
-                  <label htmlFor="weight">
-                    <span className="label-icon"></span>
-                    Berat Badan (kg)
-                  </label>
+              <div className="info-card">
+                <div className="icon-circle">🩺</div>
+                <div className="info-content">
+                  <div className="info-label">Tekanan Darah</div>
                   <input
-                    type="number"
-                    id="weight"
-                    name="weight"
-                    value={formData.weight}
+                    className="value-plain"
+                    type="text"
+                    name="bloodPressure"
+                    value={formData.bloodPressure}
                     onChange={handleInputChange}
-                    required
-                    min="20"
-                    max="300"
+                    placeholder="120/80"
                   />
                 </div>
-                <div className="bmi-input-group">
-                  <label htmlFor="height">
-                    <span className="label-icon"></span>
-                    Tinggi (cm)
-                  </label>
+              </div>
+
+              <div className="info-card">
+                <div className="icon-circle">💉</div>
+                <div className="info-content">
+                  <div className="info-label">Jumlah Insulin dl</div>
                   <input
+                    className="value-plain"
                     type="number"
-                    id="height"
-                    name="height"
-                    value={formData.height}
+                    name="insulin"
+                    value={formData.insulin}
                     onChange={handleInputChange}
-                    required
-                    min="100"
-                    max="250"
+                    min="0"
                   />
                 </div>
-                <div className="bmi-display">
+              </div>
+
+              <div className="info-card">
+                <div className="icon-circle">👥</div>
+                <div className="info-content">
+                  <div className="info-label">Riwayat Keturunan Diabetes</div>
+                  <select
+                    className="value-plain select-plain"
+                    name="diabetesPedigree"
+                    value={formData.diabetesPedigree}
+                    onChange={handleInputChange}
+                  >
+                    <option value="0">Tidak ada riwayat (0,0)</option>
+                    <option value="0.1">Satu generasi (0,1)</option>
+                    <option value="0.2">Dua generasi (0,2)</option>
+                    <option value="0.3">Tiga generasi (0,3)</option>
+                    <option value="0.4">Empat generasi (0,4)</option>
+                    <option value="0.5">Lima generasi (0,5)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="info-card">
+                <div className="icon-circle">👶</div>
+                <div className="info-content">
+                  <div className="info-label">Umur Pasien</div>
+                  <input
+                    className="value-plain"
+                    type="number"
+                    name="age"
+                    value={formData.age}
+                    onChange={handleInputChange}
+                    min="1"
+                    max="120"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right column - BMI + actions */}
+            <div className="col-right">
+              <div className="bmi-panel">
+                <div className="bmi-header-row">
+                  <div className="bmi-title">Indeks Massa Tubuh (BMI)</div>
                   <div
-                    className="bmi-result"
-                    style={{ backgroundColor: bmiInfo.color }}
+                    className="bmi-chip"
+                    style={{ color: bmiInfo.color, borderColor: bmiInfo.color }}
+                  >
+                    {bmiInfo.category}
+                  </div>
+                </div>
+
+                <div className="bmi-row">
+                  <div className="bmi-field">
+                    <label>Berat Badan (kg)</label>
+                    <input
+                      type="number"
+                      name="weight"
+                      value={formData.weight}
+                      onChange={handleInputChange}
+                      min="20"
+                      max="300"
+                    />
+                  </div>
+                  <div
+                    className="bmi-badge"
+                    style={{ background: bmiInfo.color }}
                   >
                     {bmi}
                   </div>
-                  <span className="bmi-unit">kg/m</span>
+                </div>
+
+                <div className="bmi-row">
+                  <div className="bmi-field">
+                    <label>Tinggi (cm)</label>
+                    <input
+                      type="number"
+                      name="height"
+                      value={formData.height}
+                      onChange={handleInputChange}
+                      min="100"
+                      max="250"
+                    />
+                  </div>
+                  <div className="bmi-unit">kg/m²</div>
                 </div>
               </div>
-            </div>
 
-            {/* Row 4: Insulin & Riwayat Keturunan */}
-            <div className="form-group">
-              <label htmlFor="insulin">
-                <span className="label-icon"></span>
-                Jumlah insulin dalam Darah *
-              </label>
-              <input
-                type="number"
-                id="insulin"
-                name="insulin"
-                value={formData.insulin}
-                onChange={handleInputChange}
-                required
-                min="0"
-                step="0.1"
-              />
-            </div>
+              <div className="progress-box">
+                <div className="progress-label">Progress Form</div>
+                <div className="progress-value">{progress}%</div>
+                <div className="progress-track">
+                  <div
+                    className="progress-thumb"
+                    style={{ width: `${progress}%` }}
+                  ></div>
+                </div>
+              </div>
 
-            <div className="form-group">
-              <label htmlFor="diabetesPedigree">
-                <span className="label-icon"></span>
-                Riwayat Keturunan Diabetes *
-              </label>
-              <select
-                id="diabetesPedigree"
-                name="diabetesPedigree"
-                value={formData.diabetesPedigree}
-                onChange={handleInputChange}
-                required
-                className="select-input"
+              <button
+                type="submit"
+                className={`cta-button ${isSubmitting ? "loading" : ""}`}
+                disabled={isSubmitting}
               >
-                <option value="">Pilih riwayat keturunan</option>
-                <option value="0">Tidak ada riwayat (0.0)</option>
-                <option value="0.1">Satu generasi (0.1)</option>
-                <option value="0.2">Dua generasi (0.2)</option>
-                <option value="0.3">Tiga generasi (0.3)</option>
-                <option value="0.4">Empat generasi (0.4)</option>
-                <option value="0.5">Lima generasi (0.5)</option>
-              </select>
+                {isSubmitting ? "Memproses..." : "KIRIM DATA"}
+              </button>
             </div>
-
-            {/* Row 5: Umur Pasien & Progress Bar */}
-            <div className="form-group">
-              <label htmlFor="age">
-                <span className="label-icon"></span>
-                Umur Pasien *
-              </label>
-              <input
-                type="number"
-                id="age"
-                name="age"
-                value={formData.age}
-                onChange={handleInputChange}
-                required
-                min="1"
-                max="120"
-              />
-            </div>
-
-            <div className="progress-section">
-              <div className="progress-header">
-                <h4> Progress Form</h4>
-                <span className="progress-text">8/8 Field Terisi</span>
-              </div>
-              <div className="progress-bar">
-                <div className="progress-fill" style={{ width: "100%" }}></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Submit Button dengan animasi */}
-          <div className="form-actions">
-            <button
-              type="submit"
-              className={`submit-button ${isSubmitting ? "submitting" : ""}`}
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <>
-                  <span className="spinner"></span>
-                  Memproses...
-                </>
-              ) : (
-                <>
-                  <span className="button-icon"></span>
-                  Kirim Data
-                </>
-              )}
-            </button>
-          </div>
-        </form>
-
-        {/* Footer dengan tips */}
-        <div className="form-footer">
-          <div className="tips-section">
-            <h4> Tips untuk Gen-Z</h4>
-            <div className="tips-grid">
-              <div className="tip-card">
-                <span className="tip-emoji"></span>
-                <p>Olahraga 30 menit sehari bisa menurunkan risiko diabetes!</p>
-              </div>
-              <div className="tip-card">
-                <span className="tip-emoji"></span>
-                <p>Kurangi gula dan perbanyak sayuran hijau</p>
-              </div>
-              <div className="tip-card">
-                <span className="tip-emoji"></span>
-                <p>Tidur 7-8 jam malam untuk kesehatan optimal</p>
-              </div>
-            </div>
-          </div>
+          </form>
         </div>
       </div>
     </div>
